@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Magdy Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- General Styles --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      background-image: url(black-370118_1280.png);
+      color: #ccc;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+            content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,3);
+      z-index: 1;
+    }
+
+    a {
+      color: #00ffff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #00cccc;
+    }
+
+    /* --- Navbar --- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 50px;
+      background-color: rgba(0,0,0,0.8);
+      z-index: 1000;
+      border-bottom: 1px solid #00ffff33;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f0f0f0;
+      font-weight: bold;
+      font-size: 1.2em;
+      font-size: x-large;
+    }
+    .logo span{
+        color: #00ffff;
+    }
+
+
+    .logo div {
+      width: 30px;
+      height: 30px;
+      background-color: #00ffff;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #00cccc;
+    }
+
+    /* --- Header / Home --- */
+    header {
+      position: relative;
+      height: 100vh;
+      background: url(istockphoto-122204403-612x612.webp) center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-left: 60px;
+      text-align: center;
+      color: #00ffff;
+   }
+
+    /* طبقة داكنة على الخلفية */
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      z-index: 1;
+    }
+
+    /* محتوى الهيدر فوق الطبقة الداكنة */
+    .header-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+    .header-content h1{
+        color: white;
+
+    }
+    .header-content h1:hover{
+        color: aqua;
+        transform: scale(1.08);
+        transition: ease 0.3s;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    header p {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 4px #000;
+    }
+
+    .btn-projects {
+      display: inline-block;
+      padding: 8px 18px;
+      background-color: #00ffff;
+      color: #000;
+      border-radius: 15px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-projects:hover {
+      background-color: #a9ffff;
+      color: #000;
+      transform: scale(1.08);
+      transition: ease 0.3s;
+    }
+
+    /* --- Sections --- */
+    section {
+      padding: 80px 20px 60px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      color: #00ffff;
+      font-size: 2em;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #00ffff;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* --- About Me --- */
+    #about p, #about li {
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    /* --- Skills --- */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .skill {
+      background-color: #111;
+      color: #ccc;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid #00ffff33;
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      background-color: #222;
+      border-color: #00ffff;
+    }
+
+    /* --- Projects --- */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background-color: #111;
+      padding:  20px;
+      border-radius: 10px;
+      border: 1px solid #00ffff33;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: #00ffff;
+    }
+    .project-card {
+  overflow: hidden;
+}
+
+.project-card img {
+  transition: transform 0.4s ease;
+  height: 180px;
+}
+
+.project-card:hover img {
+  transform: scale(1.05);
+}
+
+    .project-card h3 {
+      color: #00ffff;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: #aaa;
+      font-size: 0.95em;
+      margin-bottom: 15px;
+    }
+    .project-card a{
+        text-decoration: none;
+        color: #000;
+        background-color: rgb(64, 255, 255);
+        padding: 10px 20px;
+        margin-left: 7px;
+        border-radius: 10px;
+        font-size: large;
+    }
+        .project-card  #git{
+          background-color: #111;
+          border: #555 solid 2px;
+          color: #f0f0f0;
+          
+        }
+        .project-card #git:hover{
+          background-color: #555;
+          transition: ease 0.3s;
+          transform: scale(1.08);
+          
+
+        }
+
+    .project-card a:hover{
+        background-color: #a9ffff;
+        transition: ease 0.3s;
+        transform: scale(1.08);
+    }
+
+    /* --- Contact --- */
+    .contact a {
+      display: inline-block;
+      margin-right: 15px;
+      background-color: #111;
+      padding: 10px 15px;
+      border-radius: 5px;
+      border: 1px solid #00ffff33;
+      transition: 0.3s;
+    }
+
+    .contact a:hover {
+      border-color: #00ffff;
+      background-color: #222;
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #555;
+      border-top: 1px solid #00ffff33;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        padding: 10px 20px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 5px;
+      }
+      header {
+        justify-content: center;
+        padding-left: 20px;
+        text-align: center;
+      }
+      .header-content {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.2em;
+      }
+      section h2 {
+        font-size: 1.5em;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- --- Navbar --- -->
+  <nav>
+    <div class="logo">
+      Mohammed<span>.</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- --- Header / Home --- -->
+  <header id="home">
+    <div class="header-content">
+      <a href="Mohammed_Magdy_FlowCV_Resume_2026-03-02.pdf"><h1 style="font-size: 60px;"> Mohammed Magdy</h1></a>
+      <p style="font-size: x-large;">Front-End Developer</p>
+      <p style="color: white;">I build modern and responsive websites using HTML and CSS.</p>
+      <a href="#projects" class="btn-projects">My Projects</a>
+    </div>
+  </header>
+
+  <!-- --- About Me --- -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! My name is Mohammed Magdy, and I am a passionate Front-End Developer.</p>
+    <p>I have completed courses in:</p>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>C++</li>
+      <li>Python</li>
+    </ul>
+    <p>I enjoy creating interactive and responsive web experiences and continuously improving my skills in web development.</p>
+  </section>
+
+  <!-- --- Skills --- -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">C++</div>
+      <div class="skill">Python</div>
+    </div>
+  </section>
+
+  <!-- --- Projects --- -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <img src="image/caffee.png" alt="Café Website">
+        <h3>Café Website</h3>
+        <p>A responsive website for a café featuring menu, reservations, and contact info.</p>
+        <a href=" https://mohammedelmhalawy783-max.github.io/CoffeeHose/" target="_blank">Live Demo</a>
+        <a href="https://github.com/mohammedelmhalawy783-max/CoffeeHose" target="_blank" id="git">Git Hub</a>
+      </div>
+      <div class="project-card">
+        <img src="image/resturant.png" alt="Café Website">
+        <h3>Resturant Website</h3>
+        <p style="margin-bottom: 40px;">A food delivery website for ordering meals online.</p>
+        <a href="https://mohammedelmhalawy783-max.github.io/Resturant/" target="_blank">Live Demo</a>
+        <a href="https://github.com/mohammedelmhalawy783-max/Resturant" target="_blank" id="git">Git Hub</a>
+      </div>
+      <div class="project-card">
+        <img src="image/travel.png" alt="Café Website">
+        <h3>Travel Website</h3>
+        <p>A travel website showcasing destinations, trips, and booking options.</p>
+        <a href="https://mohammedelmhalawy783-max.github.io/TravelNow/" target="_blank">Live Demo</a>
+        <a href="https://github.com/mohammedelmhalawy783-max/TravelNow" target="_blank" id="git">Git Hub</a>
+      </div>
+      <div class="project-card">
+        <img src="image/flower.png" alt="Café Website">
+        <h3>Flower Shop Website</h3>
+        <p>An online store for buying flowers and bouquets.</p>
+        <a href="https://mohammedelmhalawy783-max.github.io/Flower-shop/" target="_blank">Live Demo</a>
+        <a href="https://github.com/mohammedelmhalawy783-max/Flower-shop" target="_blank" id="git">Git Hub</a>        
+      </div>
+      <div class="project-card">
+        <img src="image/cat.png" alt="Café Website">
+        <h3>Cats Page</h3>
+        <p>A page dedicated to cats and their breeds, with images and descriptions.</p>
+        <a href="https://mohammedelmhalawy783-max.github.io/Cat-Website/" target="_blank">Live Demo</a>
+        <a href="https://github.com/mohammedelmhalawy783-max/Cat-Website" target="_blank" id="git">Git Hub</a>  
+      </div>
+      <div class="project-card">
+        <img src="image/personal-trainer.png" alt="Café Website">
+        <h3>Personal Trainer</h3>
+        <p>Personal trainer website with fitness programs, testimonials, and a booking form.</p>
+        <a href="https://mohammedelmhalawy783-max.github.io/personal-trainer/" target="_blank">Live Demo</a>
+        <a href="https://github.com/mohammedelmhalawy783-max/personal-trainer" target="_blank" id="git">Git Hub</a>  
+      </div>
+    <div class="project-card">
+        <img src="image/book.png" alt="Café Website">
+        <h3>Bookstore Website</h3>
+        <p>An online bookstore website featuring a catalog of books, categories, shopping cart, and purchase options. Visitors can browse, search, and order books easily.</p>
+        <a href="https://mohammedelmhalawy783-max.github.io/Book-House/" target="_blank">Live Demo</a>
+        <a href="https://github.com/mohammedelmhalawy783-max/Book-House" target="_blank" id="git">Git Hub</a> 
+    </div>
+    </div>
+  </section>
+
+  <!-- --- Contact --- -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact">
+      <a href="mailto:mohammedelmhalawy783@gmail.com">Email</a>
+      <a href="https://github.com/mohammedelmhalawy783-max" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/mohammed-magdy-4594233aa/" target="_blank">LinkedIn</a>
+    </div>
+  </section>
+
+  <!-- --- Footer --- -->
+  <footer>
+    © 2026 Mohammed Magdy. All Rights Reserved
+  </footer>
+
+</body>
+</html>
